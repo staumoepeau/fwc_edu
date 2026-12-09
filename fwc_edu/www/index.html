@@ -2,342 +2,325 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>FWC Education</title>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <meta content="" name="keywords">
-  <meta content="" name="description">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FWC Education – Free Wesleyan Church of Tonga Education System</title>
+  <meta name="description" content="FWC Education runs the schools of the Free Wesleyan Church of Tonga – primary, middle, secondary and tertiary – across Tongatapu, ʻEua, Haʻapai and Vavaʻu.">
+  <link rel="icon" href="/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #1e3fc8;        /* FWC emblem blue */
+      --navy: #0d1f5c;
+      --cream: #f7f2e6;       /* school walls */
+      --sand: #ece4cf;
+      --ink: #1b2233;
+      --muted: #5b6478;
+      --line: #dfe3ec;
+      --radius: 14px;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); line-height: 1.6; background: #fff; }
+    img { max-width: 100%; display: block; }
+    a { color: var(--blue); }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+    h1, h2 { font-family: Merriweather, Georgia, serif; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--navy); }
+    .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 700; color: var(--blue); margin-bottom: .6em; }
+    .lead { font-size: 1.1rem; color: var(--muted); max-width: 680px; }
+    section { padding: 88px 0; }
+    .skip { position: absolute; left: -999px; }
+    .skip:focus { left: 16px; top: 16px; background: #fff; padding: 8px 12px; z-index: 100; }
 
-  <!-- Favicons -->
-  <link href="img/favicon.png" rel="icon">
-  <link href="img/apple-touch-icon.png" rel="apple-touch-icon">
+    header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+    .bar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--navy); }
+    .brand img { height: 44px; width: auto; }
+    .brand strong { display: block; font-size: 1.05rem; letter-spacing: .02em; }
+    .brand span { display: block; font-size: .74rem; color: var(--muted); }
+    nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; align-items: center; }
+    nav a { text-decoration: none; color: var(--ink); font-weight: 500; font-size: .95rem; }
+    nav a:hover { color: var(--blue); }
+    .btn { display: inline-block; padding: 11px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: .95rem; border: 2px solid transparent; transition: .15s; }
+    .btn-primary { background: var(--blue); color: #fff !important; }
+    .btn-primary:hover { background: var(--navy); }
+    .btn-ghost { border-color: rgba(255,255,255,.8); color: #fff; }
+    .btn-ghost:hover { background: #fff; color: var(--navy); }
+    .menu-toggle { display: none; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 1.1rem; cursor: pointer; }
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,700,700i|Montserrat:300,400,500,700" rel="stylesheet">
+    .hero { position: relative; min-height: min(78vh, 720px); display: flex; align-items: center; color: #fff; padding: 0;
+      background: linear-gradient(100deg, rgba(13,31,92,.92) 0%, rgba(13,31,92,.72) 45%, rgba(13,31,92,.25) 100%), url("/img/slide_03.jpg") center 35%/cover no-repeat; }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); max-width: 720px; }
+    .hero p { font-size: 1.15rem; max-width: 600px; opacity: .92; }
+    .hero .eyebrow { color: #b9c8ff; }
+    .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
 
-  <!-- Bootstrap CSS File -->
-  <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    .facts { background: var(--cream); padding: 0; }
+    .facts .grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .fact { padding: 30px 24px; border-right: 1px solid var(--sand); }
+    .fact:last-child { border-right: 0; }
+    .fact b { display: block; font-family: Merriweather, Georgia, serif; font-size: 1.6rem; color: var(--navy); }
+    .fact span { color: var(--muted); font-size: .92rem; }
 
-  <!-- Libraries CSS Files -->
-  <link href="lib/font-awesome/css/font-awesome.min.css" rel="stylesheet">
-  <link href="lib/animate/animate.min.css" rel="stylesheet">
-  <link href="lib/ionicons/css/ionicons.min.css" rel="stylesheet">
-  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-  <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+    .about .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+    .about figure { margin: 0; border-radius: var(--radius); overflow: hidden; box-shadow: 0 20px 40px -20px rgba(13,31,92,.45); }
+    .about figure img { aspect-ratio: 4/3; object-fit: cover; }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding: 0; list-style: none; }
+    .pill-list li { background: #eef2ff; color: var(--navy); border-radius: 999px; padding: 6px 14px; font-size: .88rem; font-weight: 500; }
 
-  <!-- Main Stylesheet File -->
-  <link href="css/style.css" rel="stylesheet">
+    .vision { background: var(--navy); color: #fff; }
+    .vision h2 { color: #fff; }
+    .vision .grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; }
+    .vision blockquote { margin: 0; font-family: Merriweather, Georgia, serif; font-size: 1.25rem; line-height: 1.65; border-left: 4px solid #6f8cff; padding-left: 24px; }
+    .vision ol { margin: 0; padding-left: 1.2em; }
+    .vision li { margin-bottom: 10px; color: #dfe5ff; }
+    .vision .eyebrow { color: #9fb2ff; }
 
-  <!-- =======================================================
-    Theme Name: NewBiz
-    Theme URL: https://bootstrapmade.com/newbiz-bootstrap-business-template/
-    Author: BootstrapMade.com
-    License: https://bootstrapmade.com/license/
-  ======================================================= -->
+    .schools-head { margin-bottom: 36px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; background: #fff; transition: .15s; }
+    .card:hover { border-color: #b8c5f5; box-shadow: 0 12px 28px -18px rgba(30,63,200,.5); }
+    .card .tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); background: #eef2ff; border-radius: 6px; padding: 3px 8px; margin-bottom: 12px; }
+    .card h3 { font-size: 1.12rem; color: var(--navy); }
+    .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .card .where { margin-top: 12px; font-size: .85rem; color: var(--ink); font-weight: 500; }
+    .group-title { margin: 48px 0 18px; font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+    .group-title.first { margin-top: 0; }
+    .mini { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .mini div { background: var(--cream); border-radius: 10px; padding: 14px 16px; font-weight: 500; color: var(--navy); font-size: .95rem; }
+
+    .portals { background: var(--cream); }
+    .portal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
+    .portal { background: #fff; border-radius: var(--radius); padding: 28px; text-decoration: none; color: var(--ink); border: 1px solid var(--sand); display: flex; flex-direction: column; gap: 8px; transition: .15s; }
+    .portal:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -20px rgba(13,31,92,.5); }
+    .portal .icon { width: 46px; height: 46px; border-radius: 12px; background: var(--blue); color: #fff; display: grid; place-items: center; margin-bottom: 6px; }
+    .portal h3 { margin: 0; color: var(--navy); font-size: 1.15rem; }
+    .portal p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .portal .go { margin-top: auto; color: var(--blue); font-weight: 600; font-size: .92rem; }
+
+    .contact .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    .contact dl { margin: 0; display: grid; grid-template-columns: 110px 1fr; gap: 14px 16px; }
+    .contact dt { font-weight: 600; color: var(--navy); }
+    .contact dd { margin: 0; color: var(--ink); }
+    .contact figure { margin: 0; border-radius: var(--radius); overflow: hidden; }
+    .contact figure img { aspect-ratio: 2/1; object-fit: cover; object-position: center 12%; }
+
+    footer { background: #0a1747; color: #c5cdea; padding: 40px 0; font-size: .9rem; }
+    footer .row { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: center; }
+    footer a { color: #fff; text-decoration: none; margin-left: 18px; }
+    footer a:hover { text-decoration: underline; }
+    footer .motto { font-family: Merriweather, Georgia, serif; color: #fff; }
+
+    @media (max-width: 960px) {
+      .facts .grid { grid-template-columns: repeat(2, 1fr); }
+      .fact:nth-child(2) { border-right: 0; }
+      .about .grid, .vision .grid, .contact .grid { grid-template-columns: 1fr; gap: 36px; }
+      .cards, .portal-grid { grid-template-columns: repeat(2, 1fr); }
+      .mini { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .menu-toggle { display: block; }
+      nav ul { display: none; position: absolute; top: 72px; left: 0; right: 0; background: #fff; flex-direction: column; align-items: stretch; gap: 0; border-bottom: 1px solid var(--line); padding: 8px 24px 16px; }
+      nav ul.open { display: flex; }
+      nav li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+      nav li:last-child { border-bottom: 0; }
+      .cards, .portal-grid { grid-template-columns: 1fr; }
+      section { padding: 64px 0; }
+      .brand span { display: none; }
+    }
+    @media (max-width: 520px) {
+      .facts .grid { grid-template-columns: 1fr; }
+      .fact { border-right: 0; border-bottom: 1px solid var(--sand); padding: 20px 24px; }
+      .fact b { font-size: 1.3rem; }
+      .mini { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
-
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!--==========================
-  Header
-  ============================-->
-  <header id="header" class="fixed-top">
-    <div class="container">
-
-      <div class="logo float-left">
-        <!-- Uncomment below if you prefer to use an image logo -->
-        <!-- <h1 class="text-light"><a href="#header"><span>NewBiz</span></a></h1> -->
-        <a href="#intro" class="scrollto"><img src="img/logo.png" alt="" class="img-fluid"></a>
-      </div>
-
-      <nav class="main-nav float-right d-none d-lg-block">
-        <ul>
-          <li class="active"><a href="#"><i class="fa fa-fw fa-home"></i>Home</a></li>
-          <li><a href="#about">About Us</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="https://moodle.fwcedu.org"><i class="fas fa-chalkboard"></i>eLearning</a></li>
-          <li><a href="/login"><i class="fa fa-fw fa-key"></i>Login</a></li>
-          <li><a href="https://mail.fwcedu.org"><i class="fa fa-fw fa-envelope"></i> Email</a></li>
-          
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="FWC Education home">
+        <img src="/img/Logo_Icon.png" alt="FWC Education emblem">
+        <div><strong>FWC Education</strong><span>Free Wesleyan Church of Tonga</span></div>
+      </a>
+      <nav aria-label="Main">
+        <button class="menu-toggle" aria-expanded="false" aria-controls="menu" onclick="toggleMenu(this)">&#9776;</button>
+        <ul id="menu">
+          <li><a href="#about">About</a></li>
+          <li><a href="#schools">Our Schools</a></li>
+          <li><a href="#portals">Staff &amp; Students</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="btn btn-primary" href="/login">Login</a></li>
         </ul>
-      </nav><!-- .main-nav -->
-
+      </nav>
     </div>
-  </header><!-- #header -->
-  <!--==========================
-    Slider Section
-  ============================-->
-    <div id="indicators" class="carousel slide" data-ride="carousel">
-        <ol class="carousel-indicators">
-            <li data-target="#indicators" data-slide-to="0" class="active"></li>
-            <li data-target="#indicators" data-slide-to="1"></li>
-            <li data-target="#indicators" data-slide-to="2"></li>
-        </ol>
-        <div class="carousel-inner" role="listbox">
-            <!-- Slide One - Set the background image for this slide in the line below -->
-            <div class="carousel-item active" style="background-image: url('img/slide_01.jpg')">
-                <div class="carousel-caption d-none d-md-block">
-                    <h3 class="display-4"></h3>
-                    <p class="lead"></p>
-                </div>
-            </div> <!-- Slide Two - Set the background image for this slide in the line below -->
-            <div class="carousel-item" style="background-image: url('img/slide_02.jpg')">
-                <div class="carousel-caption d-none d-md-block">
-                    <h3 class="display-4"></h3>
-                    <p class="lead"></p>
-                </div>
-            </div> <!-- Slide Three - Set the background image for this slide in the line below -->
-            <div class="carousel-item" style="background-image: url('img/slide_03.jpg')">
-                <div class="carousel-caption d-none d-md-block">
-                    <h3 class="display-4"></h3>
-                    <p class="lead"></p>
-                </div>
-            </div>
-        </div> <a class="carousel-control-prev" href="#indicators" role="button" data-slide="prev"> <span class="carousel-control-prev-icon" aria-hidden="true"></span> <span class="sr-only">Previous</span> </a> <a class="carousel-control-next" href="#indicators" role="button" data-slide="next"> <span class="carousel-control-next-icon" aria-hidden="true"></span> <span class="sr-only">Next</span> </a>
-    </div>
-
-<!--==========================
-  Slider Section
-============================-->
-
-  <!--==========================
-    Intro Section
-  ============================-->
+  </header>
 
   <main id="main">
-
-    <!--==========================
-      About Us Section
-    ============================-->
-    <section id="about">
-      <div class="container aos-init aos-animate" data-aos="fade-up">
-
-        <header class="section-header">
-          <h3>Vision Statement</h3>
-       </header>
-       <div class="row about-container">
-       	<div class="col-lg-12 content order-lg-1 order-2">
-          <p>The Free Wesleyan Church of Tonga is committed to truly putting God first so that all
-            people see the power of His Spirit moving in a living church where every person is a
-            valued part of the Body of Christ, assisted through worship, education and service to
-            experience life in its fullness.</p>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Free Wesleyan Church of Tonga Education System</div>
+        <h1>Faith, learning and service for every generation of Tonga</h1>
+        <p>From primary and middle schools to secondary colleges and tertiary institutes, FWC Education serves students and families across Tongatapu, ʻEua, Haʻapai and Vavaʻu.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#schools">Explore our schools</a>
+          <a class="btn btn-ghost" href="#contact">Contact the Education Office</a>
         </div>
-       </div>
-
-       <hr>
-       <br>
-     <header class="section-header">
-          <h3>Mission Statement</h3>
-     </header>
-      <div class="row about-container">
-       	<div class="row">
-
-       	<div class="col-md-6 col-lg-5 offset-lg-1 wow bounceInUp" data-wow-duration="1.4s">
-            <div class="box">
-             <div class="icon"><i class="fa fa-check-square-o fa-2x" style="color: blue;"></i></div>
-              <p class="description">1. To respond to the call of Jesus in faith amid the rapid changes of this 21st Century.</p>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-5 offset-lg-1 wow bounceInUp" data-wow-duration="1.6s">
-            <div class="box">
-            <div class="icon"><i class="fa fa-check-square-o fa-2x" style="color: blue;"></i></div>
-              <p class="description">2. To strengthen and transform the church’s ministry, worship and services to better sustain all members.</p>
-            </div>
-        </div>
-        <div class="col-md-6 col-lg-5 offset-lg-1 wow bounceInUp" data-wow-duration="1.6s">
-            <div class="box">
-            <div class="icon"><i class="fa fa-check-square-o fa-2x" style="color: blue;"></i></div>
-              <p class="description">3. To express faith, worship, prayer, teaching and ministry in ways designed to effectively meet the different needs of diverse groups of people.</p>
-            </div>
-        </div>
- 
-
-
-                <div class="col-md-6 col-lg-5 offset-lg-1 wow bounceInUp" data-wow-duration="1.6s">
-            <div class="box">
-            <div class="icon"><i class="fa fa-check-square-o fa-2x" style="color: blue;"></i></div>
-              <p class="description">4. To be an inclusive church where all people, regardless of age, gender or status, are valued members of the Body of Christ</p>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-5 offset-lg-1 wow bounceInUp" data-wow-duration="1.6s">
-            <div class="box">
-            <div class="icon"><i class="fa fa-check-square-o fa-2x" style="color: blue;"></i></div>
-              <p class="description">5. To be relevant and connected to the wider community - local and international.</p>
-            </div>
-        </div>
-        <div class="col-md-6 col-lg-5 offset-lg-1 wow bounceInUp" data-wow-duration="1.6s">
-            <div class="box">
-            <div class="icon"><i class="fa fa-check-square-o fa-2x" style="color: blue;"></i></div>
-              <p class="description">6. To plan for future growth by fully organising the Free Wesleyan Church of Tonga, its programmes and its church-life around the purposes of God.</p>
-            </div>
-        </div>
-    </div>
-
-     </div>
-
-        </div>
-
       </div>
-    </section><!-- #about -->
+    </section>
 
-    <!--==========================
-      Services Section
-    ============================-->
-    <section id="services" class="section-bg">
-      <div class="container">
-
-        <header class="section-header">
-          <h3>Services</h3>
-          <p></p>
-        </header>
-
-        <div class="row">
-
-          <div class="col-md-6 col-lg-5 offset-lg-1 wow bounceInUp" data-wow-duration="1.4s">
-            <div class="box">
-              <div class="icon"><i class="ion-ios-cart-outline" style="color: #ff689b;"></i></div>
-              <h4 class="title"><a href="">Purchase Order</a></h4>
-              <p class="description"></p>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-5 wow bounceInUp" data-wow-duration="1.4s">
-            <div class="box">
-              <div class="icon"><i class="ion-ios-paper-outline" style="color: #e9bf06;"></i></div>
-              <h4 class="title"><a href="">Payroll</a></h4>
-              <p class="description"></p>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-5 offset-lg-1 wow bounceInUp" data-wow-delay="0.1s" data-wow-duration="1.4s">
-            <div class="box">
-              <div class="icon"><i class="ion-cash" style="color: #3fcdc7;"></i></div>
-              <h4 class="title"><a href="">Payment School Fees</a></h4>
-              <p class="description"></p>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-5 wow bounceInUp" data-wow-delay="0.1s" data-wow-duration="1.4s">
-            <div class="box">
-              <div class="icon"><i class="ion-ios-people-outline" style="color:#41cf2e;"></i></div>
-              <h4 class="title"><a href="">Teachers Movement</a></h4>
-              <p class="description"></p>
-            </div>
-          </div>
-<!------------------------------------
-          <div class="col-md-6 col-lg-5 offset-lg-1 wow bounceInUp" data-wow-delay="0.2s" data-wow-duration="1.4s">
-            <div class="box">
-              <div class="icon"><i class="ion-ios-world-outline" style="color: #d6ff22;"></i></div>
-              <h4 class="title"><a href="">Nemo Enim</a></h4>
-              <p class="description">At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque</p>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-5 wow bounceInUp" data-wow-delay="0.2s" data-wow-duration="1.4s">
-            <div class="box">
-              <div class="icon"><i class="ion-ios-clock-outline" style="color: #4680ff;"></i></div>
-              <h4 class="title"><a href="">Eiusmod Tempor</a></h4>
-              <p class="description">Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi</p>
-            </div>
-          </div>
-------------------------------------------->
-        </div>
-
-      </div>
-    </section><!-- #services -->
-
-
-  <!--==========================
-    Footer
-  ============================-->
-  <footer id="footer">
-    <div class="footer-top">
-      <div class="container">
-        <div class="row">
- 
-          <div class="col-lg-6 col-md-6 footer-info">
-            <script type="text/javascript">
-				document.write("<iframe src=\"https://www.kingjamesbibleonline.org/inspiring-images-widget.php\" style=\"width: 344px; height: 344px; border: 0px solid #ffffff;\"></iframe>");
-			</script>
-
-          </div>
-
-          <!--------------------------------------
-
-          <div class="col-lg-4 col-md-6 footer-links">
-            <h4>Useful Links</h4>
-            <ul>
-              <li><a href="#">Home</a></li>
-              <li><a href="#">About us</a></li>
-              <li><a href="#">Services</a></li>
-              <li><a href="#">Terms of service</a></li>
-              <li><a href="#">Privacy policy</a></li>
-            </ul>
-          </div>
-          ---------------------------------------------->
-          <div class="col-lg-6 col-md-6 footer-contact">
-            <h4>Contact Us</h4>
-            <p>
-              Vaha'akolo Road<br>
-              Nuku'alofa<br>
-              TONGA<br>
-              <strong>Phone:</strong> +(676) 24934<br>
-              <strong>Email:</strong> info@fwcedu.org<br>
-     
-            </p>
-          </div>
-         
-<!--------------------------------------
-
-            <div class="social-links">
-              <a href="#" class="twitter"><i class="fa fa-twitter"></i></a>
-              <a href="#" class="facebook"><i class="fa fa-facebook"></i></a>
-              <a href="#" class="instagram"><i class="fa fa-instagram"></i></a>
-              <a href="#" class="google-plus"><i class="fa fa-google-plus"></i></a>
-              <a href="#" class="linkedin"><i class="fa fa-linkedin"></i></a>
-            </div>
-   ---------------------------------------->
-          </div>
-        </div>
+    <div class="facts">
+      <div class="wrap grid">
+        <div class="fact"><b>1866</b><span>Tupou College founded, the first of the church's schools</span></div>
+        <div class="fact"><b>Primary to tertiary</b><span>One system from first classes to certificates and diplomas</span></div>
+        <div class="fact"><b>4 island groups</b><span>Tongatapu, ʻEua, Haʻapai and Vavaʻu</span></div>
+        <div class="fact"><b>Faith-based</b><span>Education shaped by the Wesleyan tradition</span></div>
       </div>
     </div>
 
-    <div class="container">
-      <div class="copyright">
-        &copy; Copyright <strong>FWC Education</strong>. All Rights Reserved
+    <section class="about" id="about">
+      <div class="wrap grid">
+        <div>
+          <div class="eyebrow">About us</div>
+          <h2>Educating Tonga since 1866</h2>
+          <p class="lead">FWC Education is the education arm of the Free Wesleyan Church of Tonga and runs one of the country's largest networks of non-government schools.</p>
+          <p>The church's schools began with Tupou College, founded in 1866 by the Rev. Dr James Egan Moulton, and have grown to include colleges for girls and boys, co-educational high schools, primary and middle schools, and tertiary institutes. Every school follows the national curriculum of the Tonga Ministry of Education, with worship and Christian values at the centre of school life.</p>
+          <p>The Education Office in Nukuʻalofa supports every school with staffing, payroll, finance, purchasing and student administration, so principals and teachers can focus on teaching.</p>
+          <ul class="pill-list">
+            <li>Secondary colleges</li><li>Primary &amp; middle schools</li><li>Tertiary &amp; TVET</li><li>Agriculture</li><li>Teacher education</li>
+          </ul>
+        </div>
+        <figure><img src="/img/school_building.jpg" alt="Two-storey FWC school building with blue posts" loading="lazy" style="object-position:center 15%"></figure>
       </div>
-      <div class="credits">
-        <!--
-          All the links in the footer should remain intact.
-          You can delete the links only if you purchased the pro version.
-          Licensing information: https://bootstrapmade.com/license/
-          Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/buy/?theme=NewBiz
-        
-        Designed by <a href="https://www.caitlah.com/">Caitlah Technology</a>
-        -->
+    </section>
+
+    <section class="vision">
+      <div class="wrap grid">
+        <div>
+          <div class="eyebrow">Our vision</div>
+          <h2>Putting God first</h2>
+          <blockquote>The Free Wesleyan Church of Tonga is committed to truly putting God first so that all people see the power of His Spirit moving in a living church where every person is a valued part of the Body of Christ, assisted through worship, education and service to experience life in its fullness.</blockquote>
+        </div>
+        <div>
+          <div class="eyebrow">Our mission</div>
+          <ol>
+            <li>To respond to the call of Jesus in faith amid the rapid changes of this 21st century.</li>
+            <li>To strengthen and transform the church's ministry, worship and services to better sustain all members.</li>
+            <li>To express faith, worship, prayer, teaching and ministry in ways designed to effectively meet the different needs of diverse groups of people.</li>
+            <li>To be an inclusive church where all people, regardless of age, gender or status, are valued members of the Body of Christ.</li>
+            <li>To be relevant and connected to the wider community – local and international.</li>
+            <li>To plan for future growth by fully organising the Free Wesleyan Church of Tonga, its programmes and its church life around the purposes of God.</li>
+          </ol>
+        </div>
       </div>
+    </section>
+
+    <section class="schools" id="schools">
+      <div class="wrap">
+        <div class="schools-head">
+          <div class="eyebrow">Our schools</div>
+          <h2>A school family across Tonga</h2>
+          <p class="lead">Each FWC school has its own history, traditions and community, united by one church and one purpose.</p>
+        </div>
+
+        <h3 class="group-title first">Secondary colleges</h3>
+        <div class="cards">
+          <article class="card"><span class="tag">Boys · Est. 1866</span><h3>Tupou College</h3><p>The church's founding school and one of the oldest secondary schools in the Pacific, home to a working school farm.</p><div class="where">Toloa, Tongatapu</div></article>
+          <article class="card"><span class="tag">Girls · Est. 1926</span><h3>Queen Salote College</h3><p>The church's college for girls, carrying the name of Queen Sālote Tupou III and a long tradition of academic and cultural achievement.</p><div class="where">Nukuʻalofa, Tongatapu</div></article>
+          <article class="card"><span class="tag">Co-educational</span><h3>Tupou High School</h3><p>A co-educational high school with campuses serving communities across Tongatapu, including Nukunuku and Tapunisiliva.</p><div class="where">Tongatapu</div></article>
+          <article class="card"><span class="tag">Co-educational</span><h3>Mailefihi Siuʻilikutapu College</h3><p>The church's secondary college for the Vavaʻu island group.</p><div class="where">Neiafu, Vavaʻu</div></article>
+          <article class="card"><span class="tag">Co-educational</span><h3>Taufaʻahau Pilolevu College</h3><p>The church's secondary college for the Haʻapai island group.</p><div class="where">Haʻapai</div></article>
+          <article class="card"><span class="tag">Co-educational</span><h3>Hofangahau College</h3><p>The church's secondary college serving the island of ʻEua.</p><div class="where">ʻEua</div></article>
+          <article class="card"><span class="tag">Co-educational</span><h3>Moʻungaʻolive College</h3><p>A church college serving the villages of eastern Tongatapu.</p><div class="where">Kolonga, Tongatapu</div></article>
+          <article class="card"><span class="tag">Co-educational</span><h3>Tupoutoʻa College</h3><p>A church college and part of the FWC Education family.</p></article>
+        </div>
+
+        <h3 class="group-title">Tertiary &amp; vocational</h3>
+        <div class="cards">
+          <article class="card"><span class="tag">Certificates &amp; diplomas</span><h3>Tupou Tertiary Institute</h3><p>Certificate and diploma programmes in Business, Information Technology, Architectural Technology and Teaching Studies, delivered with New Zealand partner institutions.</p></article>
+          <article class="card"><span class="tag">Agriculture</span><h3>Hango Agricultural College</h3><p>Practical training in agriculture and farm management for Tonga's rural economy.</p><div class="where">ʻEua</div></article>
+          <article class="card"><span class="tag">TVET</span><h3>Technical &amp; vocational pathways</h3><p>Trade and vocational programmes that give school leavers practical skills for work in Tonga and abroad.</p></article>
+        </div>
+
+        <h3 class="group-title">Primary &amp; middle schools</h3>
+        <div class="mini">
+          <div>Petani Primary School</div>
+          <div>Nukunuku Primary School</div>
+          <div>Vaini Middle School</div>
+          <div>Houma Middle School</div>
+          <div>Maʻamaloa Side School</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="portals" id="portals">
+      <div class="wrap">
+        <div class="eyebrow">Staff &amp; students</div>
+        <h2>Online services</h2>
+        <p class="lead">Sign in to the FWC Education systems for administration, learning and email.</p>
+        <div class="portal-grid">
+          <a class="portal" href="/login">
+            <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg></div>
+            <h3>FWC MIS</h3>
+            <p>Student records, school fees, payroll, HR, purchasing and finance for every school.</p>
+            <span class="go">Sign in →</span>
+          </a>
+          <a class="portal" href="https://moodle.fwcedu.org">
+            <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c3 2 9 2 12 0v-5"/></svg></div>
+            <h3>eLearning</h3>
+            <p>Online courses, lessons and assignments for students and teachers.</p>
+            <span class="go">Open eLearning →</span>
+          </a>
+          <a class="portal" href="https://mail.fwcedu.org">
+            <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+            <h3>Staff email</h3>
+            <p>Webmail for FWC Education staff.</p>
+            <span class="go">Open webmail →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap grid">
+        <div>
+          <div class="eyebrow">Contact</div>
+          <h2>FWC Education Office</h2>
+          <p class="lead">For enrolments, school fees, employment and general enquiries, please contact the Education Office or your child's school.</p>
+          <dl>
+            <dt>Address</dt><dd>Vahaʻakolo Road<br>Nukuʻalofa, Tonga</dd>
+            <dt>Phone</dt><dd><a href="tel:+67624934">+676 24934</a></dd>
+            <dt>Email</dt><dd><a href="mailto:info@fwcedu.org">info@fwcedu.org</a></dd>
+            <dt>Church</dt><dd><a href="https://fwc.to">Free Wesleyan Church of Tonga</a></dd>
+          </dl>
+        </div>
+        <figure><img src="/img/slide_03.jpg" alt="Classroom blocks and covered walkways at an FWC school" loading="lazy"></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap row">
+      <div><span class="motto">Ko Tonga Mouʻanga ki he Loto</span><br>© <span id="yr">2026</span> FWC Education – Free Wesleyan Church of Tonga</div>
+      <div><a href="#about">About</a><a href="#schools">Schools</a><a href="/login">Login</a><a href="#contact">Contact</a></div>
     </div>
-  </footer><!-- #footer -->
+  </footer>
 
-  <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
-  <!-- Uncomment below i you want to use a preloader -->
-  <!-- <div id="preloader"></div> -->
-
-  <!-- JavaScript Libraries -->
-  <script src="lib/jquery/jquery.min.js"></script>
-  <script src="lib/jquery/jquery-migrate.min.js"></script>
-  <script src="lib/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="lib/easing/easing.min.js"></script>
-  <script src="lib/mobile-nav/mobile-nav.js"></script>
-  <script src="lib/wow/wow.min.js"></script>
-  <script src="lib/waypoints/waypoints.min.js"></script>
-  <script src="lib/counterup/counterup.min.js"></script>
-  <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-  <script src="lib/isotope/isotope.pkgd.min.js"></script>
-  <script src="lib/lightbox/js/lightbox.min.js"></script>
-  <!-- Contact Form JavaScript File -->
-  <script src="contactform/contactform.js"></script>
-
-  <!-- Template Main Javascript File -->
-  <script src="js/main.js"></script>
-
+  <script>
+    function toggleMenu(btn) {
+      var m = document.getElementById("menu"), open = m.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open);
+    }
+    document.querySelectorAll("#menu a").forEach(function (a) {
+      a.addEventListener("click", function () { document.getElementById("menu").classList.remove("open"); });
+    });
+    document.getElementById("yr").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
