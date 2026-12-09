@@ -22,13 +22,13 @@ format = "%Y-%m-%d %H:%M:%S"
 global BSP_Bank 
 global MBF_Bank
 global TDB_Bank
-global SIA
+global HOPE
 global CompanyList
 global netpay
 
 CompanyList = ["Tupou Tertiary Institute","FWC Education","Queen Salote College","Tupou High School","Tupou College Toloa","Tupou College Toloa Faama"]
 
-SIA = "SIA%"
+HOPE = "HOPE%"
 BSP_Bank = "BSP%"
 MBF_Bank = ["MBF", "MBF01", "MBF02","MBF03","MBF04", "MBF05", "Pakiua Ma"]
 TDB_Bank = "TDB%"
@@ -168,7 +168,7 @@ def get_data(filters):
 			IF(ded.salary_component LIKE %s, "BSP",
 				IF(ded.salary_component IN %s, "MBF",
 					IF(ded.salary_component LIKE %s, "TDB", 
-						IF(ded.salary_component LIKE %s, "SIA", ded.salary_component)))) AS bankname,
+						IF(ded.salary_component LIKE %s, "HOPE", ded.salary_component)))) AS bankname,
 			ded.amount, ded.account_number, ded.description
 			FROM `tabSalary Slip` sal
 			INNER JOIN `tabSalary Detail` ded ON
@@ -180,7 +180,7 @@ def get_data(filters):
 			AND sal.posting_date = %s
 			AND sal.company = %s
 			HAVING bankname = %s
-			""", (BSP_Bank, MBF_Bank, TDB_Bank, SIA, postingdate, company, bankname), as_dict=1)
+			""", (BSP_Bank, MBF_Bank, TDB_Bank, HOPE, postingdate, company, bankname), as_dict=1)
 	
 	entry = frappe.db.sql("""select employee, employee_name, net_pay as amount, mode_of_payment, 
 		bank_account_no, bank_name, company, department, payment_details
@@ -259,6 +259,7 @@ def get_data(filters):
 	tti_account = []
 	tti_association = []
 	SIA_Finance = []
+	HS_Senituli = []
 	
 	if company in CompanyList and bankname == "BSP":
 		tti_account = frappe.db.sql("""SELECT sal.employee, 
@@ -319,8 +320,8 @@ def get_data(filters):
 			data.append(employee)
 
 		SIA_Finance = frappe.db.sql("""SELECT sal.employee, 
-			IF(ded.salary_component = "SIA Finance","SIA Finance", sal.employee_name) AS employee_name, 
-				IF(ded.salary_component = "SIA Finance", "BSP", ded.salary_component) AS bankname, 
+			IF(ded.salary_component = "HOPE Finance","HOPE Finance", sal.employee_name) AS employee_name, 
+				IF(ded.salary_component = "HOPE Finance", "BSP", ded.salary_component) AS bankname, 
 				SUM(ded.amount) AS amount, ded.account_number as account_number
 				FROM `tabSalary Slip` sal
 				INNER JOIN `tabSalary Detail` ded ON sal.name = ded.parent
@@ -328,7 +329,7 @@ def get_data(filters):
 				AND ded.parenttype = 'Salary Slip'
 				AND ded.docstatus = 1
 				AND ded.amount > 0
-				AND ded.salary_component = "SIA Finance"
+				AND ded.salary_component = "HOPE Finance"
 				AND sal.posting_date = %s
 				AND sal.company = %s
 				GROUP BY ded.salary_component
@@ -345,6 +346,34 @@ def get_data(filters):
 			"company": sia.company
 			}
 			data.append(employee)
+
+		HS_Senituli = frappe.db.sql("""SELECT sal.employee, 
+			IF(ded.salary_component = "Hengihengi Senituli","Hengihengi Senituli", sal.employee_name) AS employee_name, 
+				IF(ded.salary_component = "Hengihengi Senituli", "BSP", ded.salary_component) AS bankname, 
+				SUM(ded.amount) AS amount, ded.account_number as account_number
+				FROM `tabSalary Slip` sal
+				INNER JOIN `tabSalary Detail` ded ON sal.name = ded.parent
+				AND ded.parentfield = 'deductions'
+				AND ded.parenttype = 'Salary Slip'
+				AND ded.docstatus = 1
+				AND ded.amount > 0
+				AND ded.salary_component = "Hengihengi Senituli"
+				AND sal.posting_date = %s
+				AND sal.company = %s
+				GROUP BY ded.salary_component
+				HAVING bankname = %s
+			""", (postingdate, company, bankname), as_dict=1)
+
+		for hs in HS_Senituli:
+			employee = {
+			"employee_name" : hs.employee_name.upper(),
+			"employee": hs.employee,
+			"amount" : hs.amount,
+			"bank_name" : hs.bankname,
+			"account_number": hs.account_number,
+			"company": hs.company
+			}
+			data.append(employee)
  
 	return data
 
@@ -353,7 +382,7 @@ def get_bank_data(postingdate, company, bankname):
 	BSP_Bank = "BSP%"
 #	MBF_Bank = "MBF%"
 	TDB_Bank = "TDB%"
-	SIA = "SIA%"
+	HOPE = "HOPE%"
 
 	bank_data = []
 
@@ -405,7 +434,7 @@ def get_bank_data(postingdate, company, bankname):
 			IF(ded.salary_component LIKE %s, "BSP",
 				IF(ded.salary_component IN %s, "MBF",
 					IF(ded.salary_component LIKE %s, "TDB", 
-						IF(ded.salary_component LIKE %s, "SIA", ded.salary_component)))) AS bankname,
+						IF(ded.salary_component LIKE %s, "HOPE", ded.salary_component)))) AS bankname,
 			ded.amount, ded.account_number, ded.description
 			FROM `tabSalary Slip` sal
 			INNER JOIN `tabSalary Detail` ded ON
@@ -417,7 +446,7 @@ def get_bank_data(postingdate, company, bankname):
 			AND sal.posting_date = %s
 			AND sal.company = %s
 			HAVING bankname = %s
-			""", (BSP_Bank, MBF_Bank, TDB_Bank, SIA, postingdate, company, bankname), as_dict=1)
+			""", (BSP_Bank, MBF_Bank, TDB_Bank, HOPE, postingdate, company, bankname), as_dict=1)
 	
 	entry = frappe.db.sql("""SELECT employee, employee_name, net_pay as amount, 
 		mode_of_payment, bank_account_no, bank_name, company, department, payment_details
@@ -489,6 +518,7 @@ def get_bank_data(postingdate, company, bankname):
 	tti_account = []
 	tti_association = []
 	SIA_Finance = []
+	HS_Senituli = []
 
 	if company in CompanyList and bankname == "BSP":
 		tti_account = frappe.db.sql("""SELECT sal.employee, 
@@ -555,8 +585,8 @@ def get_bank_data(postingdate, company, bankname):
 			bank_data.append(employee)
 
 		SIA_Finance = frappe.db.sql("""SELECT sal.employee, 
-			IF(ded.salary_component = "SIA Finance","SIA Finance", sal.employee_name) AS employee_name, 
-				IF(ded.salary_component = "SIA Finance", "BSP", ded.salary_component) AS bankname,
+			IF(ded.salary_component = "HOPE Finance","HOPE Finance", sal.employee_name) AS employee_name, 
+				IF(ded.salary_component = "HOPE Finance", "BSP", ded.salary_component) AS bankname,
 				SUM(ded.amount) AS amount, ded.account_number as account_number, ded.description
 				FROM `tabSalary Slip` sal
 				INNER JOIN `tabSalary Detail` ded ON sal.name = ded.parent
@@ -564,7 +594,7 @@ def get_bank_data(postingdate, company, bankname):
 				AND ded.parenttype = 'Salary Slip'
 				AND ded.docstatus = 1
 				AND ded.amount > 0
-				AND ded.salary_component = "SIA Finance"
+				AND ded.salary_component = "HOPE Finance"
 				AND sal.posting_date = %s
 				AND sal.company = %s
 				GROUP BY ded.salary_component
@@ -580,6 +610,36 @@ def get_bank_data(postingdate, company, bankname):
 			"account_number": sia.account_number.replace("-",""),
 			"company": sia.company,
 			"description" : sia.description
+
+			}
+			bank_data.append(employee)
+
+		HS_Senituli = frappe.db.sql("""SELECT sal.employee, 
+			IF(ded.salary_component = "Hengihengi Senituli","Hengihengi Senituli", sal.employee_name) AS employee_name, 
+				IF(ded.salary_component = "Hengihengi Senituli", "BSP", ded.salary_component) AS bankname,
+				SUM(ded.amount) AS amount, ded.account_number as account_number, ded.description
+				FROM `tabSalary Slip` sal
+				INNER JOIN `tabSalary Detail` ded ON sal.name = ded.parent
+				AND ded.parentfield = 'deductions'
+				AND ded.parenttype = 'Salary Slip'
+				AND ded.docstatus = 1
+				AND ded.amount > 0
+				AND ded.salary_component = "Hengihengi Senituli"
+				AND sal.posting_date = %s
+				AND sal.company = %s
+				GROUP BY ded.salary_component
+				HAVING bankname = %s
+			""", (postingdate, company, bankname), as_dict=1)
+
+		for hs in HS_Senituli:
+			employee = {
+			"employee_name" : ((hs.employee_name.upper()).replace(".","").replace("'","").replace("  "," ")[:20]),
+			"employee": hs.employee,
+			"amount" : str(int(round(hs.amount*100))).zfill(10),
+			"bank_name" : hs.bankname,
+			"account_number": hs.account_number.replace("-",""),
+			"company": hs.company,
+			"description" : hs.description
 
 			}
 			bank_data.append(employee)
@@ -606,7 +666,7 @@ def get_sum_netpay(posting_date, company, bank_name):
 				WHERE tsd.parent = tss.name
 				AND tsd.amount > 0
 				AND tsd.docstatus = 1
-				AND tsd.salary_component IN ("BSP", "TTI STAFF ASSOCIATION", "TTI ACCOUNT", "SIA Finance", "BSP02", "BSP03","BSP04")
+				AND tsd.salary_component IN ("BSP", "TTI STAFF ASSOCIATION", "TTI ACCOUNT", "HOPE Finance", "Hengihengi Senituli", "BSP02", "BSP03","BSP04")
 				AND tss.posting_date = %s
 				AND tss.company = %s
 				""", (posting_date, company))
@@ -673,7 +733,7 @@ def get_sum_account(posting_date, company, bank_name):
 		sum_account_2 = frappe.db.sql("""SELECT sum(account_number) 
 				FROM `tabSalary Detail` tsd, `tabSalary Slip` tss
 				WHERE tsd.parent = tss.name
-				AND tsd.salary_component in ("BSP","TTI STAFF ASSOCIATION","TTI ACCOUNT", "SIA Finance","BSP02", "BSP03","BSP04","BSP05")
+				AND tsd.salary_component in ("BSP","TTI STAFF ASSOCIATION","TTI ACCOUNT", "HOPE Finance", "Hengihengi Senituli","BSP02", "BSP03","BSP04","BSP05")
 				AND tsd.docstatus = 1
 				AND tss.posting_date = %s
 				AND tss.company = %s
@@ -730,13 +790,14 @@ def create_bank_eft_file(posting_date, company, bank_name):
 		
 		fname = abbr+"_"+curr_date+"_DISDATA.PC1"
 
-		save_path = 'fwcedu.org/public/files'
+		save_path = frappe.utils.get_site_path("private","files")
 		filename = os.path.join(save_path, fname)
 
 		ferp = frappe.new_doc("File")
 		ferp.file_name = fname
 		ferp.folder = "Home/QuickPay"
 		ferp.is_private = 1
+		ferp.file_url = "/private/files/" + fname
 
 	f= open(filename,"w+")
 	bank_data = []
@@ -881,9 +942,8 @@ def create_bank_eft_file(posting_date, company, bank_name):
 		f.write(str(len(bank_data))).zfill(6)
 #==================================================================== TDB END ====================================================================================
 
-	frappe.msgprint(_("Bank File created - Please download the file : {0}").format(fname))
-#	ferp.file_url = "/public/files/"+fname
-	ferp.save()
-	frappe.db.sql('''UPDATE `tabFile` SET company = %s, file_url = %s WHERE file_name = %s''',(company, "/files/"+fname, fname), as_dict=True)
 	f.close()
-
+	frappe.msgprint(_("Bank File created - Please download the file : {0}").format(fname))
+	ferp.save()
+#	frappe.db.sql('''UPDATE `tabFile` SET company = %s, file_url = %s WHERE file_name = %s''',(company, "/files/"+fname, fname), as_dict=True)
+#	f.close()

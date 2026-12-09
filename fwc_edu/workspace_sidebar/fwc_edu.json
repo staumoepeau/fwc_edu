@@ -1,0 +1,90 @@
+{
+ "app": "fwc_edu",
+ "creation": "2026-02-24 10:24:14.975581",
+ "docstatus": 0,
+ "doctype": "Workspace Sidebar",
+ "header_icon": "education",
+ "idx": 0,
+ "items": [
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "banknote",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Generate Pay File",
+   "link_to": "Salary Payments via EFT",
+   "link_type": "Report",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "banknote-arrow-up",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Payroll",
+   "link_to": "Payroll Entry",
+   "link_type": "DocType",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "download",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Download",
+   "link_to": "File",
+   "link_type": "DocType",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "book-a",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Lodgement Form",
+   "link_to": "Lodgement Form",
+   "link_type": "DocType",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "clipboard-list",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Education Salary Register",
+   "link_to": "FWC Salary Register",
+   "link_type": "Report",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "file-chart-column-increasing",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Toloa Salary Register",
+   "link_to": "Toloa Salary Register",
+   "link_type": "Report",
+   "show_arrow": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-06-15 06:28:58.008900",
+ "modified_by": "Administrator",
+ "module": "FWC Education",
+ "module_onboarding": "",
+ "name": "FWC Edu",
+ "owner": "Administrator",
+ "standard": 1,
+ "title": "FWC Edu"
+}
