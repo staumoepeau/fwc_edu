@@ -46,6 +46,10 @@ website_context = {
 # application home page (will override Website Settings)
 # home_page = "login"
 
+# Keep Website Settings > Home Page at "/" even with apps (e.g. Frappe Suite)
+# that set their own home_page hook.
+get_website_user_home_page = "fwc_edu.website.get_website_user_home_page"
+
 # website user home page (by Role)
 # role_home_page = {
 #	"Role": "home_page"
